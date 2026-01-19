@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แนะนำที่เที่ยวสมุทรปราการ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --main: #005f73; --accent: #ee9b00; --glass: rgba(255, 255, 255, 0.15); }
+        body { font-family: 'Kanit', sans-serif; margin: 0; background: #fdfdfd; overflow-x: hidden; top: 0px !important; }
+        
+        /* Hero Section */
+        .hero { height: 85vh; background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('mix.jpg'); background-size: cover; background-position: center; background-attachment: fixed; display: flex; align-items: center; justify-content: center; text-align: center; color: white; }
+        .hero-glass { background: var(--glass); backdrop-filter: blur(15px); padding: 50px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 25px 50px rgba(0,0,0,0.3); }
+        .hero h1 { font-size: 4rem; margin: 0; font-weight: 700; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        
+        /* Grid System */
+        .container { max-width: 1200px; margin: -50px auto 50px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .card { background: white; border-radius: 25px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); opacity: 0; transform: translateY(50px); }
+        .card.reveal { opacity: 1; transform: translateY(0); }
+        .card:hover { transform: translateY(-15px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .card-img { height: 250px; overflow: hidden; position: relative; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .card:hover .card-img img { scale: 1.1; }
+        .badge { position: absolute; top: 20px; right: 20px; background: var(--accent); color: white; padding: 5px 15px; border-radius: 50px; font-weight: 600; font-size: 0.9rem; }
+        .card-body { padding: 30px; }
+        .card-body h2 { margin: 0 0 15px; color: var(--main); }
+
+        /* ระบบ Chat AI (ปรับปรุงตำแหน่ง) */
+        .chat-widget-button { position: fixed; bottom: 100px; right: 30px; width: 65px; height: 65px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; cursor: pointer; box-shadow: 0 5px 20px rgba(0,0,0,0.3); z-index: 9999; transition: 0.3s; }
+        .chat-widget-button:hover { transform: scale(1.1); }
+        .chat-window { position: fixed; bottom: 175px; right: 30px; width: 350px; height: 480px; background: white; border-radius: 25px; box-shadow: 0 15px 40px rgba(0,0,0,0.2); display: none; flex-direction: column; z-index: 9999; overflow: hidden; }
+        .chat-header { background: var(--main); color: white; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+        #chat-messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: #f9f9f9; }
+        .chat-input { padding: 15px; border-top: 1px solid #eee; display: flex; gap: 10px; }
+        .chat-input input { flex: 1; border: 1px solid #ddd; padding: 10px 15px; border-radius: 25px; outline: none; }
+        .chat-input button { background: var(--accent); border: none; color: white; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
+
+        /* ปุ่มแปลภาษา */
+        .lang-switcher { position: fixed; bottom: 30px; right: 30px; z-index: 10000; background: var(--main); padding: 10px 20px; border-radius: 50px; display: flex; align-items: center; gap: 10px; border: 2px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .lang-switcher button { background: none; border: none; color: white; font-family: 'Kanit'; font-weight: 600; cursor: pointer; }
+
+        footer { background: #111; color: white; text-align: center; padding: 50px 20px; margin-top: 50px; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .chat-window { width: 90%; right: 5%; bottom: 175px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <div class="hero-glass">
+            <h1>เที่ยวสมุทรปราการ</h1>
+            <p style="font-size: 1.2rem; margin-top: 15px;">สัมผัสเสน่ห์เมืองปากน้ำ ใกล้กรุงเพียงนิดเดียว</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <a href="detail.html?place=bangpu" class="card">
+            <div class="card-img"><span class="badge">ยอดฮิต</span><img src="bird001.jpg" alt="บางปู"></div>
+            <div class="card-body"><h2>สถานตากอากาศบางปู</h2><p>จุดชมนกนางนวลและพระอาทิตย์ตกดินสุดโรแมนติก</p></div>
+        </a>
+
+        <a href="detail.html?place=muangboran" class="card">
+            <div class="card-img"><span class="badge">วัฒนธรรม</span><img src="Boranpantip.jpg" alt="เมืองโบราณ"></div>
+            <div class="card-body"><h2>เมืองโบราณ</h2><p>พิพิธภัณฑ์กลางแจ้งที่ใหญ่ที่สุดในโลก รวบรวมสถาปัตยกรรมไทยทั่วประเทศ</p></div>
+        </a>
+
+        <a href="detail.html?place=erawan" class="card">
+            <div class="card-img"><span class="badge">แลนด์มาร์ค</span><img src="Rawanji.jpg" alt="ช้างเอราวัณ"></div>
+            <div class="card-body"><h2>พิพิธภัณฑ์ช้างเอราวัณ</h2><p>ประติมากรรมช้างสามเศียรขนาดมหึมาและงานศิลปะที่งดงามประณีต</p></div>
+        </a>
+
+        <a href="detail.html?place=Asokakaram" class="card">
+            <div class="card-img"><span class="badge">สายบุญ</span><img src="Garam001.jpg" alt="วัดอโศการาม"></div>
+            <div class="card-body"><h2>วัดอโศการาม</h2><p>ชมพระธุตังคเจดีย์ 13 องค์สีขาวบริสุทธิ์ ริมปากอ่าวไทย</p></div>
+        </a>
+
+        <a href="detail.html?place=tower" class="card">
+            <div class="card-img"><span class="badge">วิวสวย</span><img src="citytower.jpg" alt="หอชมเมือง"></div>
+            <div class="card-body"><h2>หอชมเมืองสมุทรปราการ</h2><p>ชมวิวเมืองปากน้ำและโค้งน้ำเจ้าพระยาแบบ 360 องศา</p></div>
+        </a>
+
+        <a href="detail.html?place=bangkachao" class="card">
+            <div class="card-img"><span class="badge">ธรรมชาติ</span><img src="bangkajouemain.jpg" alt="บางกะเจ้า"></div>
+            <div class="card-body"><h2>คุ้งบางกะเจ้า</h2><p>ปอดสีเขียวใกล้กรุงเทพฯ สัมผัสวิถีชีวิตชุมชนและปั่นจักรยานสุดร่มรื่น</p></div>
+        </a>
+    </div>
+
+    <footer><p>&copy; แนะนำสถานที่ท่องเที่ยวสมุทรปราการ โดยนักเรียน</p></footer>
+
+    <div class="chat-widget-button" onclick="toggleChat()"><i class="fas fa-comment-dots"></i></div>
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-robot"></i> <span>ผู้ช่วย AI สมุทรปราการ</span>
+            </div>
+            <i class="fas fa-times" onclick="toggleChat()" style="cursor: pointer;"></i>
+        </div>
+        <div id="chat-messages">
+            <div class="msg-ai" style="padding: 10px 15px; background: #eee; border-radius: 15px; align-self: flex-start; max-width: 80%;">
+                สวัสดีค่ะ! มีที่ไหนในใจที่อยากไป หรืออยากให้หนูแนะนำร้านอาหารดีคะ?
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chat-input" placeholder="ถามคำถามได้เลย..." onkeypress="if(event.key === 'Enter') sendMsg()">
+            <button onclick="sendMsg()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <div class="lang-switcher">
+        <button onclick="changeLanguage('th')">TH</button>
+        <span style="color:rgba(255,255,255,0.3)">|</span>
+        <button onclick="changeLanguage('en')">EN</button>
+    </div>
+    <div id="google_translate_element" style="display:none;"></div>
+
+    <script type="text/javascript">
+        // ระบบแปลภาษา
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({pageLanguage: 'th', includedLanguages: 'en,th', autoDisplay: false}, 'google_translate_element');
+        }
+        function changeLanguage(lang) {
+            var selectField = document.querySelector(".goog-te-combo");
+            if (selectField) { selectField.value = lang; selectField.dispatchEvent(new Event('change')); }
+        }
+
+        // ระบบ AI สมองจำลอง
+        const aiDatabase = {
+            "ทักทาย": ["สวัสดีค่ะ! วันนี้ไปเที่ยวสมุทรปราการที่ไหนดีคะ?", "สวัสดีจ้า มีอะไรให้หนูช่วยแนะนำไหม?", "ดีจ้า! อยากกินอะไรหรืออยากไปไหนถามได้เลยนะ"],
+            "ร้านอาหาร": ["ถ้าใกล้วัดอโศการามต้อง 'เจ๊หมวยข้าวต้มปลา' ค่ะ", "บางปูแนะนำ 'สายลมบางปู' มีเครปกล้วยอร่อยมาก!", "แถวบางกะเจ้าต้องไป 'ตลาดน้ำบางน้ำผึ้ง' นะคะของกินเยอะมาก"],
+            "เดินทาง": ["สะดวกที่สุดคือนั่ง BTS มาลงสถานีเคหะฯ ค่ะ", "ไปบางกะเจ้าให้นั่งเรือข้ามฟากจากท่าเรือวัดบางนานอกได้เลยนะคะ"],
+            "ขอบคุณ": ["ยินดีเสมอค่ะ เที่ยวให้สนุกนะคะ!", "ด้วยความยินดีจ้า อย่าลืมถ่ายรูปสวยๆ มาฝากนะ"]
+        };
+
+        function toggleChat() {
+            const win = document.getElementById('chat-window');
+            win.style.display = win.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        async function sendMsg() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if(!text) return;
+
+            appendMsg('user', text);
+            input.value = '';
+
+            // จำลองการคิด
+            setTimeout(async () => {
+                let reply = "หนูยังไม่แน่ใจเรื่องนี้ ลองถามเรื่อง 'ร้านอาหาร' 'วิธีเดินทาง' หรือชื่อสถานที่ดูไหมคะ?";
+                const msg = text.toLowerCase();
+
+                if(msg.includes('หวัดดี') || msg.includes('สวัสดี') || msg.includes('ดีจ้า')) reply = aiDatabase["ทักทาย"][Math.floor(Math.random()*aiDatabase["ทักทาย"].length)];
+                else if(msg.includes('ร้าน') || msg.includes('กิน') || msg.includes('หิว')) reply = aiDatabase["ร้านอาหาร"][Math.floor(Math.random()*aiDatabase["ร้านอาหาร"].length)];
+                else if(msg.includes('ไปไง') || msg.includes('เดินทาง') || msg.includes('bts')) reply = aiDatabase["เดินทาง"][Math.floor(Math.random()*aiDatabase["เดินทาง"].length)];
+                else if(msg.includes('ขอบคุณ') || msg.includes('ขอบใจ')) reply = aiDatabase["ขอบคุณ"][Math.floor(Math.random()*aiDatabase["ขอบคุณ"].length)];
+                else if(msg.includes('บางปู')) reply = "บางปูตอนนี้มีนกนางนวลแล้วนะคะ แวะไปถ่ายรูปที่สะพานสุขตาได้เลย!";
+                else if(msg.includes('บางกะเจ้า')) reply = "บางกะเจ้าอากาศดีมากค่ะ เหมาะกับการไปปั่นจักรยานสูดอากาศบริสุทธิ์ที่สุด";
+
+                appendMsg('ai', reply);
+            }, 800);
+        }
+
+        function appendMsg(sender, text) {
+            const div = document.createElement('div');
+            div.style.padding = '10px 15px';
+            div.style.borderRadius = '15px';
+            div.style.maxWidth = '80%';
+            div.style.marginBottom = '5px';
+            div.style.alignSelf = sender === 'user' ? 'flex-end' : 'flex-start';
+            div.style.background = sender === 'user' ? '#005f73' : '#eee';
+            div.style.color = sender === 'user' ? 'white' : '#333';
+            div.innerText = text;
+            document.getElementById('chat-messages').appendChild(div);
+            const box = document.getElementById('chat-messages');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) { setTimeout(() => { entry.target.classList.add('reveal'); }, index * 150); }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.card').forEach(c => observer.observe(c));
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

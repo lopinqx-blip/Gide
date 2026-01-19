@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายละเอียดสถานที่ - Samut Prakan Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Kanit', sans-serif; margin: 0; line-height: 1.8; color: #444; background: #fff; top: 0px !important; }
+        .nav { padding: 20px; background: white; border-bottom: 2px solid #eee; position: sticky; top: 0; z-index: 100; }
+        .nav a { text-decoration: none; color: #005f73; font-weight: bold; font-size: 1.1rem; }
+        
+        .hero { height: 450px; background-size: cover; background-position: center; display: flex; align-items: flex-end; }
+        .hero-text { background: linear-gradient(transparent, rgba(0,0,0,0.85)); width: 100%; padding: 60px 20px; color: white; }
+        .hero-text h1 { max-width: 1000px; margin: 0 auto; font-size: 3.2rem; }
+        
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        h2 { color: #005f73; border-left: 10px solid #ee9b00; padding-left: 20px; margin-top: 50px; font-size: 2rem; }
+        .history-box { font-size: 1.2rem; text-indent: 2.5em; text-align: justify; margin-bottom: 30px; color: #555; }
+        
+        .highlight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 40px 0; align-items: stretch; }
+        
+        .highlight-item { background: #f9f9f9; padding: 25px; border-radius: 20px; border-top: 5px solid #ee9b00; cursor: pointer; transition: 0.3s; display: flex; flex-direction: column; }
+        .highlight-item:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .highlight-item img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; }
+        .highlight-item h3 { color: #005f73; margin-top: 0; font-size: 1.4rem; }
+        .highlight-item p { flex-grow: 1; margin-bottom: 0; }
+
+        /* สไตล์ส่วนร้านอาหารที่เพิ่มใหม่ */
+        .restaurant-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 25px 0; }
+        .res-card { background: #fff8f0; padding: 20px; border-radius: 20px; border: 1px solid #ffe8cc; transition: 0.3s; }
+        .res-card:hover { background: #fdf2e9; transform: translateY(-5px); }
+        .res-card h4 { color: #d97706; margin: 0 0 10px 0; font-size: 1.2rem; }
+        .res-card p { font-size: 0.95rem; margin-bottom: 15px; color: #666; }
+        .btn-directions { display: inline-flex; align-items: center; gap: 8px; background: #005f73; color: white; padding: 8px 18px; border-radius: 50px; text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+        .btn-directions:hover { background: #0a9396; }
+
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); overflow: auto; backdrop-filter: blur(5px); }
+        .modal-content { background-color: #fff; margin: 5% auto; padding: 0; border-radius: 25px; max-width: 800px; position: relative; animation: zoomIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); overflow: hidden; }
+        @keyframes zoomIn { from {transform:scale(0.7); opacity:0} to {transform:scale(1); opacity:1} }
+        .close-modal { position: absolute; right: 20px; top: 15px; font-size: 35px; font-weight: bold; color: #fff; cursor: pointer; z-index: 10; text-shadow: 0 0 10px rgba(0,0,0,0.5); }
+        #modal-img { width: 100%; max-height: 450px; object-fit: cover; }
+        .modal-body { padding: 30px; }
+        #modal-title { color: #005f73; margin-top: 0; font-size: 2rem; }
+        #modal-desc { font-size: 1.15rem; line-height: 1.8; color: #555; text-align: justify; }
+
+        .contact-card { background: #005f73; color: white; padding: 40px; border-radius: 30px; margin-top: 50px; }
+        .contact-card h3 { margin-top: 0; font-size: 1.8rem; border-bottom: 2px solid rgba(255,255,255,0.2); padding-bottom: 15px; }
+        .contact-info { display: flex; flex-direction: column; gap: 15px; font-size: 1.1rem; }
+        .contact-info a { color: #ffca3a; text-decoration: none; font-weight: bold; }
+        .price-box { background: #f0f7f8; padding: 25px; border-radius: 20px; margin: 20px 0; border: 1px dashed #005f73; }
+        .price-tag { color: #d62828; font-weight: bold; }
+        .map-btn { display: inline-flex; align-items: center; gap: 10px; background: #ee9b00; color: white; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 1.2rem; transition: 0.3s; margin-top: 20px; }
+        .map-btn:hover { background: #d48a00; transform: scale(1.05); }
+        footer { background: #111; color: white; text-align: center; padding: 40px; margin-top: 80px; }
+
+        .lang-switcher { position: fixed; bottom: 30px; right: 30px; z-index: 9999; background: #005f73; padding: 10px 20px; border-radius: 50px; display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); border: 2px solid #fff; }
+        .lang-switcher button { background: none; border: none; color: #fff; font-family: 'Kanit', sans-serif; font-weight: 600; cursor: pointer; transition: 0.3s; font-size: 15px; }
+        .lang-switcher button:hover { color: #ee9b00; }
+        .goog-te-banner-frame.skiptranslate, .goog-te-gadget { display: none !important; }
+
+        @media (max-width: 768px) {
+            .hero { height: 300px; }
+            .hero-text h1 { font-size: 1.8rem; }
+            .highlight-grid { grid-template-columns: 1fr; }
+            .modal-content { width: 95%; margin: 20% auto; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav"><div style="max-width: 1000px; margin: 0 auto;"><a href="index.html"><i class="fas fa-chevron-left"></i> กลับไปหน้าหลัก</a></div></div>
+
+<div class="hero" id="h-bg">
+    <div class="hero-text"><h1 id="h-title"></h1></div>
+</div>
+
+<div class="container">
+    <div id="h-content"></div>
+</div>
+
+<div id="infoModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">×</span>
+        <img id="modal-img" src="" alt="จุดเช็คอิน">
+        <div class="modal-body">
+            <h2 id="modal-title"></h2>
+            <p id="modal-desc"></p>
+        </div>
+    </div>
+</div>
+
+<footer><p>© 2025 Samut Prakan Guide</p></footer>
+
+<div class="lang-switcher">
+    <button onclick="changeLanguage('th')">TH</button>
+    <span style="color:rgba(255,255,255,0.3)">|</span>
+    <button onclick="changeLanguage('en')">EN</button>
+</div>
+<div id="google_translate_element" style="display:none;"></div>
+
+<script>
+    function openModal(title, img, desc) {
+        document.getElementById('modal-title').innerText = title;
+        document.getElementById('modal-img').src = img;
+        document.getElementById('modal-desc').innerText = desc;
+        document.getElementById('infoModal').style.display = "block";
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+        document.getElementById('infoModal').style.display = "none";
+        document.body.style.overflow = "auto";
+    }
+
+    window.onclick = function(event) {
+        if (event.target == document.getElementById('infoModal')) { closeModal(); }
+    }
+
+    const data = {
+        bangpu: {
+            title: "สถานตากอากาศบางปู",
+            img: "bird001.jpg",
+            content: `
+                <h2><i class="fas fa-history"></i> ประวัติความเป็นมา</h2>
+                <div class="history-box">
+                    สถานตากอากาศบางปู เป็นสถานที่ท่องเที่ยวพักผ่อนตากอากาศทางชายทะเลด้านอ่าวไทยที่มีชื่อเสียงในจังหวัดสมุทรปราการ มีพื้นที่ทั้งหมดถึง 639 ไร่ เป็นพื้นที่ที่มีความหลากหลายทางชีวภาพและธรรมชาติอันสมบูรณ์ มีเส้นทางชมป่าและเส้นทางชมนกที่น่าสนใจ โดยมีจำนวนนกกว่า 200 ชนิดอาศัยอยู่ ให้นักท่องเที่ยวได้เลือกชมตลอดทั้งปี โดยเฉพาะในช่วงประมาณกลางเดือนตุลาคมถึงเดือนพฤศจิกายนของทุกปี นกนางนวลจำนวนเป็นพันเป็นหมื่นตัว จะอพยพหนีหนาวจากแถบไซบีเรีย ประเทศจีน และมองโกเลีย เพื่อมาอาศัยพักพิงอยู่ที่นี่ในช่วงฤดูหนาว
+                </div>
+                <h2><i class="fas fa-star"></i> จุดเช็คอินแนะนำ (คลิกเพื่อดูรูปใหญ่)</h2>
+                <div class="highlight-grid">
+                    <div class="highlight-item" onclick="openModal('สะพานสุขตา', 'bangpu-bird.jpg', 'สะพานคอนกรีตสีขาวสะอาดตาที่ทอดยาวลงสู่ทะเลอ่าวไทยเป็นระยะทางกว่า 500 เมตร เป็นแลนด์มาร์คสำคัญและเป็นจุดชมนกนางนวลที่โด่งโดดังที่สุดในประเทศไทย')">
+                        <img src="bangpu-bird.jpg">
+                        <h3>1. สะพานสุขตา</h3>
+                        <p>สะพานคอนกรีตสีขาวสะอาดตาที่ทอดยาวลงสู่ทะเลอ่าวไทยเป็นระยะทางกว่า 500 เมตร เป็นแลนด์มาร์คสำคัญ...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('จุดชมวิวสะพานปลาบางปู', 'sapanred.jpg', 'อีกหนึ่งจุดถ่ายรูปริมชายฝั่งที่ดี มีมุมมองธรรมชาติ และบรรยากาศเงียบสงบ เหมาะกับการมานั่งพัก รับลมทะเล หรือถ่ายภาพวิววิวทิวทัศน์ทั้งเช้าและเย็น')">
+                        <img src="sapanred.jpg">
+                        <h3>2. จุดชมวิวสะพานปลา</h3>
+                        <p>อีกหนึ่งจุดถ่ายรูปริมชายฝั่งที่ดี มีมุมมองธรรมชาติ และบรรยากาศเงียบสงบ เหมาะกับการมานั่งพัก รับลมทะเล...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('ศูนย์การเรียนรู้ธรรมชาติบางปู', 'pachaid.jpg', 'ที่นี่เป็นจุดสำหรับสำรวจระบบนิเวศป่าชายเลนและพื้นที่ชุ่มน้ำ เรียนรู้เกี่ยวกับพันธุ์ไม้ ปักษี และสัตว์น้ำ นอกจากจะได้ชมธรรมชาติแล้ว ยังเหมาะสำหรับครอบครัวและเด็ก ๆ')">
+                        <img src="pachaid.jpg">
+                        <h3>3. ศูนย์การเรียนรู้ธรรมชาติ</h3>
+                        <p>ที่นี่เป็นจุดสำหรับสำรวจระบบนิเวศป่าชายเลนและพื้นที่ชุ่มน้ำ เรียนรู้เกี่ยวกับพันธุ์ไม้ ปักษี และสัตว์น้ำ...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('ศาลาสุขใจ', 'สาลาสุขใจ.jpg', 'อาคารทรงแปดเหลี่ยมขนาดใหญ่ตั้งอยู่ปลายสะพาน เป็นที่ตั้งของร้านอาหารทะเลชื่อดังและลานเต้นลีลาศย้อนยุค ในวันเสาร์จะมีดนตรีสดและมีนักเต้นลีลาศมารวมตัวกันจำนวนมาก')">
+                        <img src="สาลาสุขใจ.jpg">
+                        <h3>4. ศาลาสุขใจ</h3>
+                        <p>อาคารทรงแปดเหลี่ยมขนาดใหญ่ตั้งอยู่ปลายสะพาน เป็นที่ตั้งของร้านอาหารทะเลชื่อดังและลานเต้นลีลาศย้อนยุค...</p>
+                    </div>
+                </div>
+
+                <h2><i class="fas fa-utensils"></i> ร้านอาหารแนะนำใกล้เคียง</h2>
+                <div class="restaurant-grid">
+                    <div class="res-card">
+                        <h4>ศาลาสุขใจ</h4>
+                        <p>ร้านอาหารทะเลเก่าแก่ ตั้งอยู่ปลายสะพานสุขตา วิวดีมาก</p>
+                        <a href="https://maps.app.goo.gl/VTBsisESFsPegmt18" target="_blank" class="btn-directions"><i class="fas fa-map-marked-alt"></i> นำทางไปร้าน</a>
+                    </div>
+                    <div class="res-card">
+                        <h4>ระเบียงทะเล</h4>
+                        <p>ร้านอาหารบรรยากาศริมอ่าวไทย อาหารสด รสชาติกลมกล่อม</p>
+                        <a href="https://maps.app.goo.gl/QVvoiwWxZsZMZMPT9" target="_blank" class="btn-directions"><i class="fas fa-map-marked-alt"></i> นำทางไปร้าน</a>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <h3><i class="fas fa-info-circle"></i> ข้อมูลการติดต่อและบริการ</h3>
+                    <div class="contact-info">
+                        <div><i class="fas fa-map-marker-alt"></i> <b>ที่ตั้ง:</b> 164 ถ. สุขุมวิท ตำบล บางปูใหม่ อำเภอเมืองสมุทรปราการ สมุทรปราการ 10280</div>
+                        <div><i class="fas fa-clock"></i> <b>เวลาเปิด-ปิด:</b> 10.00 น. - 20.00 น. (เปิดบริการทุกวัน)</div>
+                        <div><i class="fas fa-phone-alt"></i> <b>เบอร์โทรศัพท์:</b> 02-323-9911</div>
+                        <div><i class="fab fa-facebook"></i> <b>Facebook:</b> <a href="https://www.facebook.com/BangpuRecreationCenter" target="_blank">สถานตากอากาศบางปู</a></div>
+                    </div>
+                    <a href="https://maps.app.goo.gl/hbZ9fCh9PTyRrzB4A" target="_blank" class="map-btn"><i class="fas fa-map-marked-alt"></i> เปิดแผนที่ Google Maps นำทาง</a>
+                </div>
+            `
+        },
+        muangboran: {
+            title: "เมืองโบราณ",
+            img: "Boranpantip.jpg",
+            content: `
+                <h2><i class="fas fa-history"></i> ประวัติความเป็นมา</h2>
+                <div class="history-box">
+                    เมืองโบราณ สมุทรปราการเป็นพิพิธภัณฑ์เอกชนกลางแจ้งที่มีพื้นที่กว่า 800 ไร่ เริ่มก่อสร้างเมื่อปี พ.ศ. 2506 โดยคุณเล็ก และคุณประไพ วิริยะพันธุ์ ลักษณะที่ดินมีแผนผังคล้ายกับแผนที่ประเทศไทย และได้มีการจัดวางสถานที่ทางประวัติศาสตร์และวัฒนธรรมที่สำคัญของประเทศในทุกภาคตามแผนผังที่ดิน ภายในประกอบด้วยโบราณสถาน ปูชนียสถาน เช่น วัด ตลาดน้ำ ตลาดบก พระราชวัง เป็นต้น
+                </div>
+                <h2><i class="fas fa-star"></i> จุดเช็คอินแนะนำ (คลิกเพื่อดูรูปใหญ่)</h2>
+                <div class="highlight-grid">
+                    <div class="highlight-item" onclick="openModal('พระที่นั่งสรรเพชญปราสาท', 'ปราสาท.jpg', 'จำลองจากพระที่นั่งสำคัญในกรุงศรีอยุธยา โดดเด่นด้วยสถาปัตยกรรมแบบราชสำนักที่มีความยิ่งใหญ่และประณีต สะท้อนถึงความรุ่งเรืองของอาณาจักรอยุธยาในอดีต')">
+                        <img src="ปราสาท.jpg">
+                        <h3>1. พระที่นั่งสรรเพชญปราสาท</h3>
+                        <p>จำลองจากพระที่นั่งสำคัญในกรุงศรีอยุธยา โดดเด่นด้วยสถาปัตยกรรมแบบราชสำนักที่มีความยิ่งใหญ่...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('ตลาดน้ำโบราณ', 'ตลาด.jpg', 'นำเสนอวิถีชีวิตของชุมชนริมน้ำในสมัยก่อน ผ่านเรือนไม้และสภาพแวดล้อมแบบดั้งเดิม ให้บรรยากาศอบอุ่นและเป็นกันเอง')">
+                        <img src="ตลาด.jpg">
+                        <h3>2. ตลาดน้ำโบราณ</h3>
+                        <p>นำเสนอวิถีชีวิตของชุมชนริมน้ำในสมัยก่อน ผ่านเรือนไม้และสภาพแวดล้อมแบบดั้งเดิม ให้บรรยากาศอบอุ่น...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('ปราสาทพนมรุ้ง', 'พนมรุ้ง.jpg', 'ถ่ายทอดศิลปะขอมโบราณผ่านโครงสร้างหินที่แข็งแรงและงดงาม สะท้อนอิทธิพลทางวัฒนธรรมจากอารยธรรมขอมในดินแดนไทย')">
+                        <img src="พนมรุ้ง.jpg">
+                        <h3>3. ปราสาทพนมรุ้ง</h3>
+                        <p>ถ่ายทอดศิลปะขอมโบราณผ่านโครงสร้างหินที่แข็งแรงและงดงาม สะท้อนอิทธิพลทางวัฒนธรรมจากอารยธรรมขอม...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('พระมหาเจดีย์ศรีสันติธรรม', 'พระบลรมธาตุ.jpg', 'เจดีย์สีขาวขนาดใหญ่ โดดเด่นด้วยรูปทรงที่สง่างาม แสดงถึงคติความเชื่อทางพุทธศาสนา และเป็นสัญลักษณ์แห่งความสงบและศรัทธา')">
+                        <img src="พระบลรมธาตุ.jpg">
+                        <h3>4. พระมหาเจดีย์ศรีสันติธรรม</h3>
+                        <p>เจดีย์สีขาวขนาดใหญ่ โดดเด่นด้วยรูปทรงที่สง่างาม แสดงถึงคติความเชื่อทางพุทธศาสนา และเป็นสัญลักษณ์...</p>
+                    </div>
+                </div>
+
+                <h2><i class="fas fa-utensils"></i> ร้านอาหารแนะนำใกล้เคียง</h2>
+                <div class="restaurant-grid">
+                    <div class="res-card">
+                        <h4>ครัววารี</h4>
+                        <p>ร้านอาหารทะเลและอาหารไทยรสเลิศ อยู่ใกล้ทางเข้าเมืองโบราณ</p>
+                        <a href="https://maps.app.goo.gl/vzMKVQC1uH3TQfZM9" target="_blank" class="btn-directions"><i class="fas fa-map-marked-alt"></i> นำทางไปร้าน</a>
+                    </div>
+                </div>
+
+                <h2><i class="fas fa-ticket-alt"></i> อัตราค่าเข้าชม</h2>
+                <div class="price-box">
+                    <p><b>คนไทย:</b> ผู้ใหญ่ <span class="price-tag">400 บาท</span> / เด็ก (6-14 ปี) <span class="price-tag">200 บาท</span></p>
+                    <p><b>ชาวต่างชาติ:</b> ผู้ใหญ่ <span class="price-tag">700 บาท</span> / เด็ก (6-14 ปี) <span class="price-tag">350 บาท</span></p>
+                    <p><small>* ชาวต่างชาติที่มีใบขับขี่ไทยหรือใบอนุญาตทำงาน สามารถใช้สิทธิราคาคนไทยได้</small></p>
+                    <p><b>บริการเสริม:</b> นำรถยนต์ส่วนตัวเข้าพื้นที่ <span class="price-tag">ประมาณ 400 บาท/คัน</span></p>
+                </div>
+                <div class="contact-card">
+                    <h3><i class="fas fa-info-circle"></i> ข้อมูลการติดต่อและบริการ</h3>
+                    <div class="contact-info">
+                        <div><i class="fas fa-map-marker-alt"></i> <b>ที่ตั้ง:</b> 296 หมู่ 1 ถ. สุขุมวิท ตำบล บางปูใหม่ อำเภอเมืองสมุทรปราการ สมุทรปราการ 10280</div>
+                        <div><i class="fas fa-clock"></i> <b>เวลาเปิด-ปิด:</b> 09.00 น. - 19.00 น. (เปิดบริการทุกวัน)</div>
+                        <div><i class="fas fa-phone-alt"></i> <b>เบอร์โทรศัพท์:</b> 02-026-8800</div>
+                        <div><i class="fab fa-facebook"></i> <b>Facebook:</b> <a href="https://www.facebook.com/muangborantheancientcity/?locale=th_TH" target="_blank">เมืองโบราณ Muangboran The Ancient City</a></div>
+                    </div>
+                    <a href="https://maps.app.goo.gl/BWCXsk4oEk6UCNEe6" class="map-btn"><i class="fas fa-map-marked-alt"></i> เปิดแผนที่ Google Maps</a>
+                </div>
+            `
+        },
+        erawan: {
+            title: "พิพิธภัณฑ์ช้างเอราวัณ",
+            img: "Rawanji.jpg",
+            content: `
+                <h2><i class="fas fa-history"></i> ประวัติความเป็นมา</h2>
+                <div class="history-box">
+                    พิพิธภัณฑ์ช้างเอราวัณก่อตั้งโดยคุณเล็ก วิริยะพันธุ์ เพื่ออนุรักษ์มรดกศิลปวัฒนธรรมไทย โดยสร้างเป็นช้างสามเศียรยักษ์สูงเท่าตึก 14 ชั้น ภายในจัดแสดงโบราณวัตถุและงานศิลปะตามความเชื่อเรื่องไตรภูมิ
+                </div>
+                <h2><i class="fas fa-star"></i> ไฮไลท์แนะนำ (คลิกเพื่อดูรูปใหญ่)</h2>
+                <div class="highlight-grid">
+                    <div class="highlight-item" onclick="openModal('ชั้นบาดาล (ชั้นล่าง)', 'บาดาล.jpg', 'จัดแสดงโบราณวัตถุที่เป็นเครื่องถ้วยเบญจรงค์ แจกัน และของสะสมหายาก ภายใต้บรรยากาศที่เงียบสงบและขรึมขลัง')">
+                        <img src="บาดาล.jpg">
+                        <h3>1. ชั้นบาดาล</h3>
+                        <p>จัดแสดงโบราณวัตถุที่เป็นเครื่องถ้วยเบญจรงค์ แจกัน และของสะสมหายาก ภายใต้บรรยากาศที่เงียบสงบ...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('ชั้นโลกมนุษย์ (ชั้นกลาง)', 'ชั้นกลาง.jpg', 'ตระการตากับงานปูนปั้นประดับเครื่องเบญจรงค์และเสาดีบุกดุนลาย พร้อมเพดานกระจกสี (Stained Glass) ที่สวยงามที่สุด')">
+                        <img src="ชั้นกลาง.jpg">
+                        <h3>2. ชั้นโลกมนุษย์</h3>
+                        <p>ตระการตากับงานปูนปั้นประดับเครื่องเบญจรงค์และเสาดีบุกดุนลาย พร้อมเพดานกระจกสีที่สวยงาม...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('ชั้นสวรรค์ (ภายในตัวช้าง)', 'ชั้นบน.jpg', 'ประดิษฐานพระพุทธรูปโบราณ และภาพวาดสีฝุ่นบนเพดานที่บอกเล่าเรื่องราวของระบบสุริยะจักรวาล')">
+                        <img src="ชั้นบน.jpg">
+                        <h3>3. ชั้นสวรรค์</h3>
+                        <p>ประดิษฐานพระพุทธรูปโบราณ และภาพวาดสีฝุ่นบนเพดานที่บอกเล่าเรื่องราวของระบบสุริยะจักรวาล...</p>
+                    </div>
+                </div>
+
+                <h2><i class="fas fa-utensils"></i> ร้านอาหารแนะนำใกล้เคียง</h2>
+                <div class="restaurant-grid">
+                    <div class="res-card">
+                        <h4>ป้าบุญล้อม (Buffet)</h4>
+                        <p>ร้านบุฟเฟต์อาหารทะเลชื่อดังระดับประเทศ เดินทางต่อได้ไม่ยาก</p>
+                        <a href="https://maps.app.goo.gl/dpbyLrdojKsomeTg7" target="_blank" class="btn-directions"><i class="fas fa-map-marked-alt"></i> นำทางไปร้าน</a>
+                    </div>
+                </div>
+
+                <h2><i class="fas fa-ticket-alt"></i> อัตราค่าเข้าชม</h2>
+                <div class="price-box">
+                    <p><b>คนไทย:</b> ผู้ใหญ่ <span class="price-tag">250 บาท</span> / เด็ก <span class="price-tag">125 บาท</span></p>
+                    <p><b>ชาวต่างชาติ:</b> ผู้ใหญ่ <span class="price-tag">500 บาท</span> / เด็ก <span class="price-tag">250 บาท</span></p>
+                </div>
+                <div class="contact-card">
+                    <h3><i class="fas fa-info-circle"></i> ข้อมูลการติดต่อ</h3>
+                    <div class="contact-info">
+                        <div><i class="fas fa-map-marker-alt"></i> <b>ที่ตั้ง:</b> หมู่ที่1, 99 ถ. กาญจนาภิเษก ตำบล บางเมืองใหม่ อำเภอเมืองสมุทรปราการ สมุทรปราการ 10270</div>
+                        <div><i class="fas fa-clock"></i> <b>เวลาเปิด-ปิด:</b> 09.00 น. - 18.00 น.(เปิดบริการทุกวัน)</div>
+                        <div><i class="fas fa-phone-alt"></i> <b>เบอร์โทรศัพท์:</b> 088-695-9307</div>
+                        <div><i class="fab fa-facebook"></i> <b>Facebook:</b> <a href="https://www.facebook.com/ErawanMuseumSamutprakan/?locale=th_TH" target="_blank">พิพิธภัณฑ์ช้างเอราวัณ สมุทรปราการ</a></div>
+                    </div>
+                    <a href="https://maps.app.goo.gl/fsRHriApaWz651Rm9" target="_blank" class="map-btn"><i class="fas fa-map-marked-alt"></i> เปิดแผนที่ Google Maps</a>
+                </div>
+            `
+        },
+        Asokakaram: {
+            title: "วัดอโศการาม",
+            img: "Garam001.jpg",
+            content: `
+                <h2><i class="fas fa-history"></i> ประวัติความเป็นมา</h2>
+                <div class="history-box">
+                    วัดอโศกการามก่อตั้งขึ้นเมื่อปี พ.ศ. 2497 โดยท่านพ่อลี ธมฺมธโร ศิษย์สายหลวงปู่มั่น เพื่อเป็นศูนย์กลางการปฏิบัติธรรมในพื้นที่ป่าชายเลนเดิมที่เรียกว่านาแม่ขาว โดยมีจุดเด่นคือพระธุตังคเจดีย์ขาวสะอาดตา 13 องค์ที่สร้างขึ้นเพื่อระลึกถึงธุดงควัตรและพระเจ้าอโศกมหาราชพร้อมเป็นที่ประดิษฐานพระบรมสารีริกธาตุและสรีระสังขารของท่านพ่อลีให้พุทธศาสนิกชนได้มากราบสักการะเพื่อความเป็นสิริมงคล
+                </div>
+                <h2><i class="fas fa-star"></i> จุดเช็คอินแนะนำ (คลิกเพื่อดูรูปใหญ่)</h2>
+                <div class="highlight-grid">
+                    <div class="highlight-item" onclick="openModal('พระธุตังคเจดีย์', 'vaddd.jpg', 'เจดีย์สีขาวทรงระฆังคว่ำรวม 13 องค์ เรียงรายกัน 3 ชั้น ซึ่งมีความหมายถึงธุดงควัตร 13 ข้อ ภายในเป็นที่ประดิษฐานพระบรมสารีริกธาตุและอัฐิธาตุของพระเกจิอาจารย์สายกรรมฐานชื่อดังหลายรูป')">
+                        <img src="vaddd.jpg">
+                        <h3>1. พระธุตังคเจดีย์</h3>
+                        <p>เจดีย์สีขาวทรงระฆังคว่ำรวม 13 องค์ เรียงรายกัน 3 ชั้น...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('วิหารพระสุทธิธรรมรังสี', 'temple.jpg', 'อาคารจตุรมุข 3 ชั้นที่สวยงาม ภายในเป็นที่ประดิษฐานสรีระสังขารของท่านพ่อลี ธมฺมธโร อดีตเจ้าอาวาสและผู้ก่อตั้งวัด')">
+                        <img src="temple.jpg">
+                        <h3>2. วิหารพระสุทธิธรรมรังสี</h3>
+                        <p>อาคารจตุรมุข 3 ชั้นที่สวยงาม ภายในเป็นที่ประดิษฐานสรีระสังขารของท่านพ่อลี ธมฺมธโร...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('อนุสาวรีย์พระเจ้าอโศกมหาราช', 'porlee.jpg', 'ตั้งอยู่บริเวณด้านหน้าวัด เพื่อระลึกถึงพระเจ้าอโศกมหาราช กษัตริย์ผู้เผยแผ่พระพุทธศาสนาไปยังดินแดนต่างๆ')">
+                        <img src="porlee.jpg">
+                        <h3>3. อนุสาวรีย์พระเจ้าอโศกมหาราช</h3>
+                        <p>อนุสาวรีย์พระเจ้าอโศกมหาราช ผู้เผยแผ่ศาสนาพุทธ...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('พระวิหารหลวงพ่อเศียร', 'Head.jpg', 'เป็นที่ประดิษฐานหลวงพ่อเศียร พระพุทธรูปที่มีความศักดิ์สิทธิ์และมีความสำคัญทางประวัติศาสตร์ของวัด')">
+                        <img src="Head.jpg">
+                        <h3>4. พระวิหารหลวงพ่อเศียร</h3>
+                        <p>หลวงพ่อเศียร พระพุทธรูปศักดิ์สิทธิ์...</p>
+                    </div>
+                </div>
+
+                <h2><i class="fas fa-utensils"></i> ร้านอาหารแนะนำใกล้เคียง</h2>
+                <div class="restaurant-grid">
+                    <div class="res-card">
+                        <h4>Plearn Cafe Bangpu (เพลิน คาเฟ่ บางปู)</h4>
+                        <p>อาหารและคาเฟ่ถ่ายรูปสวย ๆ โซนอาหารไทย-อีสานและโซนคาเฟ่ที่มีเครื่องดื่มกับเบเกอรี่น่ารัก ๆ</p>
+                        <a href="https://maps.app.goo.gl/T5JoCMcYTUJ77S5L7" target="_blank" class="btn-directions"><i class="fas fa-map-marked-alt"></i> นำทางไปร้าน</a>
+                    </div>
+                </div>
+
+                <h2><i class="fas fa-ticket-alt"></i> อัตราค่าเข้าชม</h2>
+                <div class="price-box">
+                    <p><b>ไม่มีค่าเข้าชม:</b> สามารถร่วมทำบุญได้ตามกำลังศรัทธา</p>
+                </div>
+                <div class="contact-card">
+                    <h3><i class="fas fa-info-circle"></i> ข้อมูลการติดต่อและบริการ</h3>
+                    <div class="contact-info">
+                        <div><i class="fas fa-map-marker-alt"></i> <b>ที่ตั้ง:</b> 136 หมู่ที่ 2 เทศบาลบางปู ซอย 60 ตำบล ท้ายบ้าน อำเภอเมืองสมุทรปราการ สมุทรปราการ 10280</div>
+                        <div><i class="fas fa-clock"></i> <b>เวลาเปิด-ปิด:</b> 06.00 น. - 19.00 น. (เปิดบริการทุกวัน)</div>
+                        <div><i class="fas fa-phone-alt"></i> <b>เบอร์โทรศัพท์:</b> 081-148-9285</div>
+                        <div><i class="fab fa-facebook"></i> <b>Facebook:</b> <a href="https://www.facebook.com/www.watasokaram.org/" target="_blank">วัดอโศการาม สมุทรปราการ</a></div>
+                    </div>
+                    <a href="https://maps.app.goo.gl/SMmzKLoGRZVPYWGt5" target="_blank" class="map-btn"><i class="fas fa-map-marked-alt"></i> เปิดแผนที่ Google Maps</a>
+                </div>
+            `
+        },
+        tower: {
+            title: "หอชมเมืองสมุทรปราการ",
+            img: "citytower.jpg",
+            content: `
+                <h2><i class="fas fa-history"></i> ประวัติความเป็นมา</h2>
+                <div class="history-box">
+                    หอชมเมืองสมุทรปราการ หรือ อุทยานการเรียนรู้และหอชมเมืองสมุทรปราการ เป็นแลนด์มาร์คสำคัญตั้งอยู่ริมแม่น้ำเจ้าพระยา ตัวอาคารมีความสูงถึง 179.55 เมตร สร้างขึ้นบนเนื้อที่เดิมของเรือนจำจังหวัดสมุทรปราการ เพื่อเป็นแหล่งเรียนรู้ประวัติศาสตร์และการท่องเที่ยว โดยไฮไลท์อยู่ที่จุดชมวิวชั้นบนสุดที่สามารถมองเห็นทัศนียภาพของจังหวัดสมุทรปราการและกรุงเทพฯ ได้แบบ 360 องศา เห็นทั้งแม่น้ำเจ้าพระยาไปจนถึงปากอ่าวไทย
+                </div>
+                <h2><i class="fas fa-star"></i> จุดเช็คอินแนะนำ (คลิกเพื่อดูรูปใหญ่)</h2>
+                <div class="highlight-grid">
+                    <div class="highlight-item" onclick="openModal('จุดชมวิว Panorama', 'Panorama.jpg', 'จุดชมวิวบนชั้น 23 ที่สามารถมองเห็นวิวโค้งน้ำเจ้าพระยาที่สวยที่สุด รวมถึงมองเห็นคุ้งบางกะเจ้า และเรือขนส่งสินค้าขนาดใหญ่ที่แล่นผ่านไปมา')">
+                        <img src="Panorama.jpg">
+                        <h3>1. จุดชมวิว Panorama</h3>
+                        <p>จุดชมวิวบนชั้น 23 ที่สามารถมองเห็นวิวโค้งน้ำเจ้าพระยาที่สวยที่สุดแบบ 360 องศา...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('นิทรรศการ ร้อยเป็นเรื่องเมืองปากน้ำ', 'tower-exhibit.jpg', 'นิทรรศการที่ใช้เทคโนโลยี Interactive ทันสมัยพาย้อนเวลากลับไปดูประวัติศาสตร์ของเมืองปากน้ำ ตั้งแต่สมัยอยุธยาจนถึงปัจจุบัน')">
+                        <img src="tower-exhibit.jpg">
+                        <h3>2. นิทรรศการร้อยเป็นเรื่อง</h3>
+                        <p>พาย้อนเวลากลับไปดูประวัติศาสตร์เมืองปากน้ำผ่านเทคโนโลยี Interactive ที่น่าตื่นตาตื่นใจ...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('โซนไดโนเสาร์และสวนสาธารณะ', 'tower-park.jpg', 'พื้นที่รอบตัวอาคารจัดเป็นสวนสาธารณะสำหรับพักผ่อน มีประติมากรรมจำลองไดโนเสาร์และมุมถ่ายรูปสวยๆ มากมาย')">
+                        <img src="tower-park.jpg">
+                        <h3>3. สวนสาธารณะรอบหอชมเมือง</h3>
+                        <p>พื้นที่พักผ่อนหย่อนใจรอบตัวอาคาร มีมุมถ่ายรูปและประติมากรรมต่างๆ เหมาะสำหรับครอบครัว...</p>
+                    </div>
+                </div>
+
+                <h2><i class="fas fa-utensils"></i> ร้านอาหารแนะนำใกล้เคียง</h2>
+                <div class="restaurant-grid">
+                    <div class="res-card">
+                        <h4>ตำนัวหลาย</h4>
+                        <p>อาหารอีสานรสแซ่บ เดินจากหอชมเมืองมาได้เพียงไม่กี่นาที</p>
+                        <a href="https://maps.app.goo.gl/1hmcVMM29ETpenU89" target="_blank" class="btn-directions"><i class="fas fa-map-marked-alt"></i> นำทางไปร้าน</a>
+                    </div>
+                </div>
+
+                <h2><i class="fas fa-ticket-alt"></i> อัตราค่าเข้าชม</h2>
+                <div class="price-box">
+                    <p><b>ผู้ใหญ่:</b> <span class="price-tag">60 บาท</span></p>
+                    <p><b>เด็ก:</b> <span class="price-tag">40 บาท</span></p>
+                    <p><small>* อ้างอิงตามประกาศอัตราค่าเข้าชมมาตรฐาน โปรดตรวจสอบโปรโมชั่นเข้าชมฟรีในบางช่วงเวลาที่หน้าเพจของหอชมเมือง</small></p>
+                </div>
+                <div class="contact-card">
+                    <h3><i class="fas fa-info-circle"></i> ข้อมูลการติดต่อและบริการ</h3>
+                    <div class="contact-info">
+                        <div><i class="fas fa-map-marker-alt"></i> <b>ที่ตั้ง:</b> ถ. อมรเดช ตำบล ปากน้ำ อำเภอเมืองสมุทรปราการ สมุทรปราการ 10270 (ใกล้ BTS ปากน้ำ)</div>
+                        <div><i class="fas fa-clock"></i> <b>เวลาเปิด-ปิด:</b> 10.00 น. - 17.00 น. (ปิดวันจันทร์)</div>
+                        <div><i class="fas fa-phone-alt"></i> <b>เบอร์โทรศัพท์:</b> 098-241-9495</div>
+                        <div><i class="fab fa-facebook"></i> <b>Facebook:</b> <a href="https://www.facebook.com/p/%E0%B8%AB%E0%B8%AD%E0%B8%8A%E0%B8%A1%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B8%A1%E0%B8%B8%E0%B8%97%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A3-100083546328926/?locale=th_TH">หอชมเมืองสมุทรปราการ</a></div>
+                    </div>
+                    <a href="https://maps.app.goo.gl/94EJMDA3nvHiZ3Em8" class="map-btn"><i class="fas fa-map-marked-alt"></i> เปิดแผนที่ Google Maps</a>
+                </div>
+            `
+        },
+        bangkachao: {
+            title: "คุ้งบางกะเจ้า",
+            img: "bangkajouemain.jpg",
+            content: `
+                <h2><i class="fas fa-history"></i> ประวัติและความสำคัญ</h2>
+                <div class="history-box">
+                    คุ้งบางกะเจ้า เป็นพื้นที่สีเขียวขนาดใหญ่รูปทรงคล้าย "กระเพาะหมู" โอบล้อมด้วยแม่น้ำเจ้าพระยา ตั้งอยู่ในอำเภอพระประแดง ได้รับการขนานนามว่าเป็น "ปอดกลางกรุง" (The Best Urban Oasis) จากนิตยสาร Time Asia เป็นแหล่งผลิตอากาศบริสุทธิ์ที่สำคัญและคงไว้ซึ่งระบบนิเวศป่าชายเลนและวิถีชีวิตชุมชนดั้งเดิมไว้อย่างเหนียวแน่น
+                </div>
+                <h2><i class="fas fa-star"></i> จุดเช็คอินแนะนำ (คลิกเพื่อดูรูปใหญ่)</h2>
+                <div class="highlight-grid">
+                    <div class="highlight-item" onclick="openModal('สวนศรีนครเขื่อนขันธ์', 'park00.jpg', 'สวนสาธารณะขนาดใหญ่ที่เป็นไฮไลท์หลัก มีเส้นทางปั่นจักรยานร่มรื่น และหอดูนกไม้อันเป็นเอกลักษณ์ท่ามกลางแมกไม้เขียวขจี')">
+                        <img src="park00.jpg">
+                        <h3>1. สวนศรีนครเขื่อนขันธ์</h3>
+                        <p>สวนสาธารณะและสวนพฤกษชาติที่เป็นจุดเช็คอินยอดฮิตสำหรับสายปั่นและคนรักธรรมชาติ</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('ตลาดน้ำบางน้ำผึ้ง', 'market.jpg', 'แหล่งรวมอาหารพื้นบ้านและสินค้าชุมชนนานาชนิด บรรยากาศอบอุ่นเป็นกันเอง เหมาะสำหรับมาชิมของอร่อยและช้อปปิ้งของฝาก')">
+                        <img src="market.jpg">
+                        <h3>2. ตลาดน้ำบางน้ำผึ้ง</h3>
+                        <p>เปิดเฉพาะวันเสาร์-อาทิตย์ และวันหยุดนักขัตฤกษ์ เป็นแหล่งรวมของกินชื่อดังมากมาย</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('เส้นทางปั่นจักรยานสวนป่า', 'bike.jpg', 'เส้นทางลัดเลาะไปตามบ้านเรือนและสวนผลไม้ ให้คุณได้สัมผัสวิถีชีวิตชาวบางกะเจ้าอย่างใกล้ชิดตลอดสองข้างทาง')">
+                        <img src="bike.jpg">
+                        <h3>3. เส้นทางปั่นจักรยาน</h3>
+                        <p>กิจกรรมยอดฮิตที่ห้ามพลาด เพื่อสูดอากาศบริสุทธิ์และชมวิวธรรมชาติแบบสโลว์ไลฟ์</p>
+                    </div>
+                </div>
+
+                <h2><i class="fas fa-utensils"></i> ร้านอาหารแนะนำใกล้เคียง</h2>
+                <div class="restaurant-grid">
+                    <div class="res-card">
+                        <h4>Bangkok Tree House</h4>
+                        <p>ร้านอาหารริมน้ำบรรยากาศสุดกรีน ดีไซน์สวย เป็นเอกลักษณ์ของบางกะเจ้า</p>
+                        <a href="https://maps.app.goo.gl/RJ8ubuG9ZNcMPM5w7" target="_blank" class="btn-directions"><i class="fas fa-map-marked-alt"></i> นำทางไปร้าน</a>
+                    </div>
+                </div>
+
+                <h2><i class="fas fa-ticket-alt"></i> ข้อมูลการเข้าชม</h2>
+                <div class="price-box">
+                    <p><b>ค่าเข้าชมสวนสาธารณะ:</b> <span class="price-tag">ฟรี</span></p>
+                    <p><b>ค่าเช่าจักรยาน:</b> <span class="price-tag">ประมาณ 50-80 บาท/วัน</span> (ราคาขึ้นอยู่กับแต่ละร้าน)</p>
+                    <p><b>ค่าพายเรือคายัค:</b> <span class="price-tag">ประมาณ 100 บาท/ลำ</span> (นั่งได้ 2 คน)</p>
+                </div>
+                <div class="contact-card">
+                    <h3><i class="fas fa-info-circle"></i> ข้อมูลการติดต่อและบริการ</h3>
+                    <div class="contact-info">
+                        <div><i class="fas fa-map-marker-alt"></i> <b>ที่ตั้ง:</b> 73 ซอย วัดราษฎร์รังสรรค์ ตำบล บางกะเจ้า อำเภอพระประแดง สมุทรปราการ 10130</div>
+                        <div><i class="fas fa-clock"></i> <b>เวลาเปิด-ปิด:</b> สวนสาธารณะเปิด 05.00 - 19.00 น. (เปิดทุกวัน)</div>
+                        <div><i class="fas fa-phone-alt"></i> <b>โทร:</b> 090-986-7987 (ชมรมส่งเสริมการท่องเที่ยวชุมชน)</div>
+                    </div>
+                    <a href="https://maps.app.goo.gl/rPyrpS7pQkNzBrTQ8" target="_blank" class="map-btn"><i class="fas fa-map-marked-alt"></i> เปิดแผนที่ Google Maps</a>
+                </div>
+            `
+        }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const place = urlParams.get('place') || 'bangpu';
+    const item = data[place];
+
+    if (item) {
+        document.getElementById('h-title').innerText = item.title;
+        document.getElementById('h-bg').style.backgroundImage = `url('${item.img}')`;
+        document.getElementById('h-content').innerHTML = item.content;
+    }
+
+    // Google Translate Logic
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'th', 
+            includedLanguages: 'en,th', 
+            autoDisplay: false
+        }, 'google_translate_element');
+    }
+
+    function changeLanguage(lang) {
+        var selectField = document.querySelector(".goog-te-combo");
+        if (selectField) {
+            selectField.value = lang;
+            selectField.dispatchEvent(new Event('change'));
+        }
+    }
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
